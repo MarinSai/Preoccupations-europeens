@@ -46,6 +46,7 @@
   let cw = 0;
   let survol = null;   // { r, i } case survolée
   let fixe = null;     // case touchée (téléphone)
+  const partage = typeof location !== 'undefined' && new URLSearchParams(location.search).has('partage');
   let themeFixe = null;   // thème isolé par un clic dans la clé
   let themeSurvol = null; // thème survolé dans la clé
   $: theme = themeSurvol || themeFixe;
@@ -121,9 +122,10 @@
 <div class="bloc">
   <header class="tete">
     <h1>{T.titre}</h1>
-    <p class="chapo">{T.chapo}</p>
+    {#if !partage}<p class="chapo">{T.chapo}</p>{/if}
   </header>
 
+  {#if !partage}
   <div class="cle" aria-label="Clé de lecture">
     {#each FAMILLES as fam, f}
       <div class="famille">
@@ -142,6 +144,8 @@
       </div>
     {/each}
   </div>
+
+  {/if}
 
   <div class="graphe" bind:clientWidth={cw} bind:this={boite}>
     {#if cw > 0}
@@ -215,7 +219,7 @@
     {/if}
   </div>
 
-  <p class="note">{T.note}</p>
+  {#if !partage}<p class="note">{T.note}</p>{/if}
   <p class="source">{T.source}</p>
 </div>
 
