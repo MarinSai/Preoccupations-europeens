@@ -25,7 +25,7 @@ function vague(langue, i) {
 
 export const LANGUES = {
   fr: {
-    titre: 'Ce qui inquiète les Européens, pays par pays',
+    titre: 'Les questions géopolitiques sont devenues la première préoccupation dans presque tous les États membres',
     chapo: 'Problème le plus cité dans chaque État membre à la question «Quels sont, selon vous, les deux problèmes les plus importants auxquels l’Union est actuellement confrontée ?», de l’automne 2010 au printemps 2026',
     source: 'Source : Eurobaromètre standard, Commission européenne, vagues 74 à 105 · Graphique : Le Grand Continent',
     note: 'Jusqu’en 2019, «l’environnement» et «le changement climatique» sont deux réponses distinctes, représentées ici par la même couleur. Case partagée : ex aequo. Case grise : pays non interrogé.',
@@ -55,7 +55,7 @@ export const LANGUES = {
     }
   },
   es: {
-    titre: 'Lo que preocupa a los europeos, país por país',
+    titre: 'Las cuestiones geopolíticas se han convertido en la principal preocupación en casi todos los Estados miembros',
     chapo: 'Problema más citado en cada Estado miembro a la pregunta «¿Cuáles cree que son los dos problemas más importantes a los que se enfrenta actualmente la UE?», del otoño de 2010 a la primavera de 2026',
     source: 'Fuente: Eurobarómetro estándar, Comisión Europea, oleadas 74 a 105 · Gráfico: El Grand Continent',
     note: 'Hasta 2019, «el medio ambiente» y «el cambio climático» son dos respuestas distintas, representadas aquí con el mismo color. Casilla compartida: empate. Casilla gris: país no encuestado.',
@@ -85,7 +85,7 @@ export const LANGUES = {
     }
   },
   it: {
-    titre: 'Che cosa preoccupa gli europei, paese per paese',
+    titre: 'Le questioni geopolitiche sono diventate la prima preoccupazione in quasi tutti gli Stati membri',
     chapo: 'Problema più citato in ogni Stato membro alla domanda «Quali sono, secondo lei, i due problemi più importanti che l’UE deve affrontare attualmente?», dall’autunno 2010 alla primavera 2026',
     source: 'Fonte: Eurobarometro standard, Commissione europea, ondate da 74 a 105 · Grafico: Il Grand Continent',
     note: 'Fino al 2019, «l’ambiente» e «il cambiamento climatico» sono due risposte distinte, qui rappresentate con lo stesso colore. Casella divisa: parità. Casella grigia: paese non intervistato.',

@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import D from './data.json';
   import { T } from './textes.js';
+  import { DRAPEAUX } from './drapeaux.js';
 
   /* ------------------------------------------------------------------
      Couleurs : quatre familles, dans la palette du Grand Continent.
@@ -45,11 +46,14 @@
   let cw = 0;
   let survol = null;   // { r, i } case survolée
   let fixe = null;     // case touchée (téléphone)
-  let theme = null;    // thème mis en avant depuis la clé
+  let themeFixe = null;   // thème isolé par un clic dans la clé
+  let themeSurvol = null; // thème survolé dans la clé
+  $: theme = themeSurvol || themeFixe;
   let boite;
 
   $: etroit = cw > 0 && cw < 600;
-  $: LAB = etroit ? 82 : 132;
+  $: LAB = etroit ? 100 : 150;
+  $: DR = etroit ? 12 : 14;   // diamètre des drapeaux
   $: HAUT = etroit ? 60 : 46; // place pour les années et les ruptures
   $: CH = etroit ? 13 : 17;
   $: GAP = etroit ? 14 : 18; // espace entre régions (accueille le nom de région)
@@ -106,10 +110,9 @@
     return { left, top: bas ? null : y + CH + 6, bottom: bas ? H - y + 6 : null, larg };
   })();
 
-  const estMisEnAvant = (d) => !theme || (d && d.t.some((t) => cle(t) === theme));
 
   onMount(() => {
-    const fermer = () => { fixe = null; };
+    const fermer = (e) => { fixe = null; if (!e.target.closest || !e.target.closest('.graphe')) themeFixe = null; };
     document.addEventListener('click', fermer);
     return () => document.removeEventListener('click', fermer);
   });
@@ -128,9 +131,9 @@
         <ul>
           {#each fam as t}
             <li>
-              <button class:eteint={theme && theme !== t} on:mouseenter={() => (theme = t)} on:mouseleave={() => (theme = null)}
-                on:focus={() => (theme = t)} on:blur={() => (theme = null)}
-                on:click|stopPropagation={() => (theme = theme === t ? null : t)}>
+              <button class:eteint={theme && theme !== t} class:actif={themeFixe === t} aria-pressed={themeFixe === t}
+                on:mouseenter={() => (themeSurvol = t)} on:mouseleave={() => (themeSurvol = null)}
+                on:click|stopPropagation={() => { themeFixe = themeFixe === t ? null : t; themeSurvol = null; }}>
                 <i style="background:{COULEUR[t]}"></i>{T.themes[t]}
               </button>
             </li>
@@ -161,14 +164,16 @@
             <text class="region" x={0} y={l.y - 5}>{T.regions[l.reg]}</text>
           {/if}
           <text class="pays" class:union={l.code === 'union'} class:fort={info && info.ligne === l}
-            x={LAB - 8} y={l.y + CH / 2 + 4} text-anchor="end">{T.pays[l.code]}</text>
+            x={DR + 6} y={l.y + CH / 2 + 4}>{T.pays[l.code]}</text>
+          <image href={DRAPEAUX[l.code]} x={0} y={l.y + (CH - 1 - DR) / 2} width={DR} height={DR} />
+          <circle class="lisere" cx={DR / 2} cy={l.y + (CH - 1) / 2} r={DR / 2 - 0.25} />
           {#each l.cases as d, i}
             {#if !d}
               <rect class="vide" x={LAB + i * CWD} y={l.y} width={Math.max(1, CWD - 1)} height={CH - 1} />
             {:else}
-              <g class="case" class:pale={!estMisEnAvant(d)}>
+              <g class="case">
                 {#each d.t as t, j}
-                  <rect x={LAB + i * CWD} y={l.y + (j * (CH - 1)) / d.t.length} width={Math.max(1, CWD - 1)} height={(CH - 1) / d.t.length} fill={coul(t)} />
+                  <rect class:pale={theme && cle(t) !== theme} x={LAB + i * CWD} y={l.y + (j * (CH - 1)) / d.t.length} width={Math.max(1, CWD - 1)} height={(CH - 1) / d.t.length} fill={coul(t)} />
                 {/each}
               </g>
             {/if}
@@ -193,7 +198,7 @@
 
       {#if info && bulle}
         <div class="bulle" style="left:{bulle.left}px;width:{bulle.larg}px;{bulle.top !== null ? `top:${bulle.top}px` : `bottom:${bulle.bottom}px`}">
-          <p class="b-titre">{T.pays[info.ligne.code]}</p>
+          <p class="b-titre"><img class="b-drapeau" src={DRAPEAUX[info.ligne.code]} alt="" />{T.pays[info.ligne.code]}</p>
           <p class="b-vague">{T.vague(info.i)}</p>
           <ul>
             {#each info.d.l as [t, v], k}
@@ -229,6 +234,8 @@
   .cle button{display:inline-flex;align-items:center;gap:6px;padding:2px 0;border:0;background:none;font:inherit;font-size:12.5px;line-height:1.3;
               color:#3b3b40;cursor:pointer;text-align:left;-webkit-tap-highlight-color:transparent;transition:opacity .15s}
   .cle button.eteint{opacity:.35}
+  .cle button.actif{font-weight:600;color:var(--encre)}
+  .cle button.actif i{box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px var(--encre)}
   .cle i{flex:none;display:block;width:12px;height:12px;border-radius:2px}
 
   .graphe{position:relative;width:100%;line-height:0;user-select:none;-webkit-user-select:none}
@@ -239,10 +246,13 @@
   .evenement{font-family:var(--texte);font-size:11px;font-weight:600;fill:var(--rouge);paint-order:stroke;stroke:#fff;stroke-width:5px;stroke-linejoin:round}
   .region{font-family:var(--texte);font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;fill:#9a9aa0}
   .pays{font-family:var(--texte);font-size:12.5px;fill:#3b3b40}
+  .lisere{fill:none;stroke:#d6d6d6;stroke-width:.5}
+  .b-drapeau{width:14px;height:14px;vertical-align:-2px;margin-right:6px}
   .pays.union{font-family:var(--titre);font-weight:700;font-size:13px;fill:var(--encre)}
   .pays.fort{font-weight:600;fill:var(--encre)}
   .case{transition:opacity .15s}
-  .case.pale{opacity:.12}
+  .case rect{transition:opacity .15s}
+  .case rect.pale{opacity:.08}
   .cadre{fill:none;stroke:var(--encre);stroke-width:1.6}
   .cible{fill:transparent;cursor:pointer}
   .vide{fill:#f1f1f1}

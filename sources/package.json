@@ -7,6 +7,7 @@
   },
   "devDependencies": {
     "@sveltejs/vite-plugin-svelte": "^3.1.2",
+    "circle-flags": "^2.8.3",
     "puppeteer-core": "^25.17.0",
     "svelte": "^4.2.20",
     "vite": "^5.4.21",
