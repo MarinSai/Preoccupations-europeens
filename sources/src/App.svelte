@@ -220,7 +220,9 @@
   h1{font-family:var(--titre);font-weight:700;font-size:clamp(21px,3.3vw,28px);line-height:1.16;text-wrap:balance}
   .chapo{font-size:15px;line-height:1.4;color:var(--gris);max-width:72ch}
 
-  .cle{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 18px}
+  .cle{display:grid;grid-template-columns:1fr;gap:10px 22px}
+  @media (min-width:480px){.cle{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:860px){.cle{grid-template-columns:repeat(4,minmax(0,1fr))}}
   .famille{display:flex;flex-direction:column;gap:3px}
   .fam-nom{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gris)}
   .cle ul{list-style:none;display:flex;flex-wrap:wrap;gap:0 12px}
